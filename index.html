@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện Trực tuyến - Đăng ký mượn sách</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; /* Quan trọng để không bị tràn khung */
+        }
+
+        input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #888;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>MƯỢN SÁCH THƯ VIỆN</h2>
+    <form id="loanForm">
+        <div class="form-group">
+            <label for="fullname">Họ và Tên:</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Nhập đầy đủ họ tên" required>
+        </div>
+
+        <div class="form-group">
+            <label for="studentID">Mã số (Học sinh/Thành viên):</label>
+            <input type="text" id="studentID" name="studentID" placeholder="Ví dụ: 10A1-01" required>
+        </div>
+
+        <div class="form-group">
+            <label for="bookTitle">Tên sách muốn mượn:</label>
+            <input type="text" id="bookTitle" name="bookTitle" placeholder="Nhập tên cuốn sách" required>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Thể loại:</label>
+            <select id="category" name="category">
+                <option value="van-hoc">Văn học / Tiểu thuyết</option>
+                <option value="khoa-hoc">Khoa học / Kỹ thuật</option>
+                <option value="lich-su">Lịch sử / Địa lý</option>
+                <option value="ngoai-ngu">Sách Ngoại ngữ</option>
+                <option value="khac">Khác</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="returnDate">Ngày dự kiến trả:</label>
+            <input type="date" id="returnDate" name="returnDate" required>
+        </div>
+
+        <button type="submit">Gửi yêu cầu mượn sách</button>
+    </form>
+    <p class="note">* Vui lòng kiểm tra kỹ thông tin trước khi nhấn gửi.</p>
+</div>
+
+<script>
+    document.getElementById('loanForm').onsubmit = function(e) {
+        e.preventDefault();
+        alert('Yêu cầu mượn sách của bạn đã được gửi thành công! Thủ thư sẽ sớm liên lạc.');
+    };
+</script>
+
+</body>
+</html>
